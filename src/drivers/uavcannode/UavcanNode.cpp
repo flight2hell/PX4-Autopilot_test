@@ -48,6 +48,10 @@
 #include "Publishers/ESCStatus.hpp"
 #endif // CONFIG_UAVCANNODE_ESC_STATUS
 
+#if defined(CONFIG_UAVCANNODE_SERVO_STATUS)
+#include "Publishers/ServoStatus.hpp"
+#endif // CONFIG_UAVCANNODE_SERVO_STATUS
+
 #if defined(CONFIG_UAVCANNODE_FLOW_MEASUREMENT)
 #include "Publishers/FlowMeasurement.hpp"
 #endif // CONFIG_UAVCANNODE_FLOW_MEASUREMENT
@@ -369,6 +373,10 @@ int UavcanNode::init(uavcan::NodeID node_id, UAVCAN_DRIVER::BusEvent &bus_events
 #if defined(CONFIG_UAVCANNODE_ESC_STATUS)
 	_publisher_list.add(new ESCStatus(this, _node));
 #endif // CONFIG_UAVCANNODE_ESC_STATUS
+
+#if defined(CONFIG_UAVCANNODE_SERVO_STATUS)
+	_publisher_list.add(new ESCStatus(this, _node));
+#endif // CONFIG_UAVCANNODE_SERVO_STATUS
 
 #if defined(CONFIG_UAVCANNODE_FLOW_MEASUREMENT)
 	_publisher_list.add(new FlowMeasurement(this, _node));

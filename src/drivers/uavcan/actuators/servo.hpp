@@ -54,7 +54,12 @@ public:
 
 	void update_outputs(uint16_t outputs[MAX_ACTUATORS], unsigned num_outputs);
 
+	servo_status_s &servo_status() { return _servo_status; }
+
 private:
 	uavcan::INode								&_node;
 	uavcan::Publisher<uavcan::equipment::actuator::ArrayCommand> _uavcan_pub_array_cmd;
+	uavcan::Subscriber<uavcan::equipment::actuator::Status, StatusCbBinder>	_uavcan_sub_status;
+
+	servo_status_s	_servo_status{};
 };
