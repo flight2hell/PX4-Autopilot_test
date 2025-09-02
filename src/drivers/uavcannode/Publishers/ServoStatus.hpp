@@ -79,11 +79,9 @@ public:
 
 				status.servo_index = i;
 				status.error_count = servo_status.servo[i].servo_errorcount;
-				status.voltage = servo_status.servo[i].servo_voltage;
-				status.current = servo_status.servo[i].servo_current;
-				status.temperature = servo_status.servo[i].servo_temperature;
-				status.rpm = servo_status.servo[i].servo_rpm;
-				//status.power_rating_pct = NAN;
+				status.position = servo_status.servo[i].servo_position;
+				status.force = servo_status.servo[i].servo_force;
+				status.speed = servo_status.servo[i].servo_speed;
 
 				uavcan::Publisher<uavcan::equipment::actuator::Status>::broadcast(status);
 
